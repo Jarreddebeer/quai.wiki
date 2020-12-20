@@ -22,7 +22,7 @@ canvas.width = 200; canvas.height = 200;
 const gl = WebglRenderer.createContext(canvas);
 ```
 
-We need a camera to provide the view and projection. The width and height of the camera is taken from the canvas context, unless given in the constructor. The camera Z-position will be set automatically such that the z-plane at (x, y, 0) is the identity plane, meaning orthographic and perspective views are the same for objects on (x, y, 0) and parallel with it.
+We need a camera to provide the view and projection. The width and height of the camera is taken from the canvas context, unless explicitly provided in the constructor. The camera Z-position will be set automatically such that the z-plane at (x, y, 0) is the identity plane, meaning orthographic and perspective views are the same for objects on (x, y, 0) and parallel with it.
 
 ```javascript
 import { Camera } from 'quai/objects';
