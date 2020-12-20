@@ -110,4 +110,4 @@ run();
 ### The result
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/hello-world-simple-quad.png?raw=true "Simple Quad")
 
-Notice that the quad is 100x100 px in size. This is because the object is at Z=0 and the camera automatically positioned itself so that objects on Z=0 have world-units mapped exactly to screen-space.
+Notice that the quad is 100x100 px in size. This is because the object is at Z=0 and the camera automatically positioned itself so that objects on Z=0 have world-units mapped exactly to screen-space. In this case the camera is at position (0, 0, Z) and is looking down at (0, 0, 0) so it is perpendicular to the (x, y, 0) plane and centred on the quad.
