@@ -109,3 +109,5 @@ run();
 
 ### The result
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/hello-world-simple-quad.png?raw=true "Simple Quad")
+
+Notice that the quad is 100x100 px in size. This is because the object's Z=0 and the camera automatically positioned itself so it renders with  world units mapped straight to screen pixels.
