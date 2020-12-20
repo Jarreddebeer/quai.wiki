@@ -52,7 +52,7 @@ import BlandProgram from 'quai/backend/programs/bland';
 const blandProgram = new BlandProgram(gl);
 ```
 
-Also create a framebuffer object. There are only two types: onscreen and offscreen framebuffers. We just render onscreen for now:
+Also create a framebuffer object. There are only two types: onscreen and offscreen framebuffers. For now we render onscreen:
 ```javascript
 import { OnscreenFramebuffer } from 'quai/backend/framebuffers';
 // ...
