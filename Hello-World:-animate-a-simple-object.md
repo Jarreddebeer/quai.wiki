@@ -23,8 +23,36 @@ function run(now) {
 
 ### Result
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/hello-world-animation.gif?raw=true "Quad Animation")
-
-`BobbingInMotion.animate(...)` generates some keyframes and adds them to the animation system. The keyframes are processed by `animationTick(now)` where `now` is the time in ms elapsed since the app started (given to us by `requestAnimationFrame`). `animationTick` interpolates the values in the keyframes and sets them on the object's property. This puts the object in a dirty state because the property is different from the value in its transformation matrix. The `Cleanser` serves to bake the transformation matrices, cleaning the object of this inconsistent state. Only one bake is needed for multiple property updates.
  
-In summary, `BobbingInMotion.animate` adds keyframes to the animation system. `animationTick(now)` interpolates the keyframe values making objects dirty. `Cleanser.process(r_context)` cleans dirty objects by re-baking transformation matrices. No logic is needed to find stale or dirty objects in your application, `Cleanser` will handle that for you.
+`BobbingInMotion.animate` adds keyframes to the animation system. `animationTick(now)` interpolates the keyframe values and sets object properties, making them dirty. `Cleanser.process(r_context)` cleans dirty objects by baking properties into transformation matrices used by the renderer. No logic is needed to find stale or dirty objects in your application, `Cleanser` will handle that for you.
 
+### Animating Objects
+
+Let's take a look at `Object3d`:
+
+```javascript
+export class Object3d {
+
+    constructor(mesh) {
+        this.translate = new Attribute3d(0, 0, 0);
+        this.rotate    = new Attribute3d(0, 0, 0);
+        this.scale     = new Attribute3d(1, 1, 1);
+        this.transform = mat4.create();
+        this.opacity = 1;
+        // ...
+```
+The `Attribute3d` is a wrapper for a triplet of data, typically an (x,y,z). The `Cleanser` is built into `Attribute3d`:
+
+```javascript
+class Attribute3d {
+    
+    constructor(x=0, y=0, z=0) {
+        this._xyz    = new XYZ(x, y, z); 
+        this._offset = new XYZ(0, 0, 0);
+        Cleanser.attributes.add(this);
+    }
+
+    // ...
+```
+
+This means an `Attribute3d` can be animated. In particular `translate`, `rotate`, `scale` on an `Object3d` can be animated. It also implies their state is baked to some other structure, like the `this.transform` `mat4`.
