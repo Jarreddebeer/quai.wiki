@@ -2,11 +2,13 @@
 
 ```javascript
 import { /* ... */, Cleanser } from 'quai/objects'
-import { animationTick, RotateXYScaleY } from 'quai/animation';
+import { animationTick, BobbingInMotion } from 'quai/animation';
 
 // ...
 
-RotateXYScaleY.animate(quadObject, 1000, 1000); // (object, delay_ms, duration_ms)
+setInterval(_ => {
+    BobbingInMotion.animate(quadObject, 1000, 1000);
+}, 2000);
 
 // ...
 
