@@ -1,68 +1,46 @@
+Text is fundamental to UI so the best way to introduce `quai` is with `Hello World!`
+
+### Preamble
+
+Start with any workflow you like. Ideally a simple one.
+
+```html
+<body>
+    <canvas id="canvas" />
+    <script src="assets/js/bundle.js"></script>
+</body>
+```
+
+### Code
+In an `index.js` file select the canvas element, bootstrap the app and write some text: 
+
 ```javascript
-import { WebglRenderer } from 'quai/backend/renderer';
-import { Camera, RGBA, Cleanser } from 'quai/objects';
 import Pen from 'quai/pen'; 
+import Bootstrap from 'quai/bootstrap';
 import RobotoMonoRegular from 'quai/fonts/robotoMono/RobotoMonoRegular';
-import { OnscreenFramebuffer } from 'quai/backend/framebuffers';
-import { animationTick } from 'quai/animation';
 
 const canvas = document.getElementById('canvas');
 canvas.width = 200; canvas.height = 200;
 
-const gl = WebglRenderer.createContext(canvas);
-
-const mainCamera = new Camera(gl);
-mainCamera.ortho = true;
-
-const robotoMonoRegular = new RobotoMonoRegular(gl);
-
-const heading = [];
-
 const pen = new Pen();
-pen.font = robotoMonoRegular.font;
-pen.style.color = new RGBA(252/255, 246/255, 245/255);
-pen.writeTo(heading);
+const app = new Bootstrap(canvas);
+const robotoMonoRegular = new RobotoMonoRegular(app.gl);
+
+app.program = robotoMonoRegular.program;
+pen.font    = robotoMonoRegular.font;
+
+const texts = [];
+pen.writeTo(texts);
 pen.write("Hello World!");
 
-const onscreenFramebuffer = new OnscreenFramebuffer();
-
-const r_context = {
-    framebuffers: {
-        'onscreen': onscreenFramebuffer
-    },
-    cameras: {
-        'main': mainCamera 
-    },
-    programs: {
-        'headingFont': robotoMonoRegular.program
-    },
-    objects: {
-        'heading': heading
-    }
-};
-
-const r_layers = [{
-    framebuffer: 'onscreen',
-    frames: [{
-        camera: 'main',
-        passes: [{
-            program: 'headingFont',
-            objects: ['heading']
-        }]
-    }]
-}];
-
-const renderer = new WebglRenderer(gl, r_context, r_layers);
-renderer.background = new RGBA(137/255, 171/255, 227/255);
-
-function run(now) {
-    animationTick(now);
-    Cleanser.process(r_context);
-    renderer.render(gl);
-    requestAnimationFrame(run);
-}
-
-run();
+app.addObject(texts);
+app.run();
 ```
 
+### Result
+
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/hello-world-text.png?raw=true "Simple Quad")
+
+### Description
+
+The code should subtly highlight frontend facing and backend facing objects. `RobotoMonoRegular` contains two properties: `program` and `font`. `program` is compiled glsl with a vertex, fragment shader and image texture of characters. `font` on the other hand is json describing character dimensions. The `app` is backend facing and uses `program` to render to canvas in the same manner as a game. The `font` is given to the frontend facing `pen` that converts Strings into 3D objects. The 3D objects are given to `app` where in the backend they become vertex buffers and rendered by the `program`.
