@@ -1,6 +1,6 @@
 Text is fundamental to UI so the best way to introduce `quai` is with `Hello World!`
 
-### Preamble
+## Preamble
 
 Start with any workflow you like. Ideally a simple one.
 
@@ -45,7 +45,7 @@ app.run();
 
 The code should subtly highlight frontend facing and backend facing objects. `RobotoMonoRegular` contains two properties: `program` and `font`. `program` is compiled glsl with a vertex, fragment shader and image texture of characters. `font` on the other hand is json describing character dimensions. The `app` is backend facing and uses `program` to render to canvas in the same manner as a game. The `font` is given to the frontend facing `pen` that converts Strings into 3D objects. The 3D objects are given to `app` where in the backend they become vertex buffers and rendered by the `program`.
 
-### Next steps
+## Next steps
 
 By default `pen` writes from the origin. Our scene has a 3D camera positioned on (0, 0, z) looking at the origin. So the origin is at the center of the canvas and the text appears to the lower right. We can either move the camera, the pen position before writing, or the text object. Let's move the text object:
 
