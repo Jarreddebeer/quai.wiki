@@ -47,7 +47,7 @@ The code should subtly highlight frontend facing and backend facing objects. `Ro
 
 ### Next steps
 
-By default `pen` writes from the origin. Our scene has a 3D camera positioned on (0, 0, z) looking at the origin, which appears in the center of the canvas and that's why the text is to the lower right. We can either move the camera, the pen position before writing, or the text object. Let's move the text object:
+By default `pen` writes from the origin. Our scene has a 3D camera positioned on (0, 0, z) looking at the origin. So the origin is at the center of the canvas and the text appears to the lower right. We can either move the camera, the pen position before writing, or the text object. Let's move the text object:
 
 ```javascript
 // ...
@@ -62,7 +62,7 @@ app.useCleanser = true;
 ```
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/hello-world-text-centered.png?raw=true "Hello world text centered")
 
-Try without `app.useCleanser` and nothing will happen. So what's going on? Earlier we mentioned 3D objects become vertex buffers (the data that's rendered). Mutating an object's properties doesn't update this data automatically, it has to be baked. Fortunately you don't have to write logic to find dirty objects and bake them, then `Cleanser` will do that for you. Dirty objects will be located by the `Cleanser` regardless of how they were updated: whether you mutated them or the animation system did, or something else.
+Try without `app.useCleanser` and nothing will happen. So what's going on? Earlier we mentioned 3D objects become vertex buffers (the data that's rendered). Mutating an object's properties doesn't update this data automatically, it has to be baked. Fortunately you don't have to write logic to find dirty objects and bake them, the `Cleanser` will do that for you. Dirty objects will be located by the `Cleanser` regardless of how they were updated: either mutated manually, by the animation system, or something else.
 
 Now that we're using the `Cleanser`, it's time to try animation.
 
