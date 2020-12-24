@@ -40,7 +40,7 @@ app.run();
 
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/01-rendering-a-quad.png?raw=true "Rendering a quad")
 
-## Next Steps
+## Animating the Quad
 
 Let's animate this like we did previously
 
@@ -58,5 +58,7 @@ app.useCleanser = true;
 app.useAnimation = true;
 app.run();
 ```
+
+### Result
 
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/01-rendering-a-quad-animation.gif?raw=true "Animating a quad")
