@@ -86,4 +86,4 @@ app.useAnimation = true;
 
 ![Simple Quad](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/hello-world-text-animation.gif?raw=true "Hello world text animation")
 
-If we don't use `app.useAnimation` the animation system will not be active. Behind the scenes property values are updated on the object the same way we did with `text.translate.y += 20` and the `Cleanser` bakes the inconsistent state. So nothing would happen if we weren't using either `Animation` or `Cleanser`.
+If we don't use `app.useAnimation` the animation system will not be active. Behind the scenes property values are updated on the object the same way we did with `text.translate.y += 20` and the `Cleanser` bakes the inconsistent state. Nothing would happen if we weren't using either `Animation` or `Cleanser`.
