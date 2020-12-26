@@ -113,6 +113,7 @@ setInterval(_ => {
 
 ### Result
 
+![Animate Quad 4](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/2-animate-quad-04.gif?raw=true "Animate Quad 4")
 
 ## Adding Rotation
 
@@ -158,4 +159,4 @@ setInterval(_ => {
 
 ### Result
 
-![Animate Quad 4](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/2-animate-quad-04.gif?raw=true "Animate Quad 4")
+![Animate Quad 05](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/2-animate-quad-05.gif?raw=true "Animate Quad 05")
