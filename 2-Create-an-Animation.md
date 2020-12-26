@@ -39,7 +39,6 @@ const t1 = new Transition(quadObject.translate, 'x', k1, k2, k3);
 const t2 = new Transition(quadObject.translate, 'y', k1, k2, k3);
 
 setInterval(_ => {
-    
     Animation.schedule(0, t1, t2);
 }, 2000);
 ```
