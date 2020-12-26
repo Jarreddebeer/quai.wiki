@@ -81,9 +81,42 @@ setTimeout(_ => {
 
 ## Squash and Stretch
 
-Let's apply some animation principles and make the quad bounce with squash and stretch. We're going to move the pivot of the quad to its bottom edge so the scaling works as if it's bouncing off the ground. We're also going to move the camera up so the quad is still composited nicely on the canvas.
+Let's apply animation principles and make the quad bounce with squash and stretch. We're going to move the pivot of the quad to its bottom edge so scaling works as if it's bouncing from the ground. We're also going to move the camera up so the quad is composited nicely on the canvas.
 
-The columns of keyframes are for `translate.y`, `scale.x` and `scale.y` respectively:
+Orchestrating the animation by manually instantiating keyframes becomes tedious. Instead use a shorthand to express curves with two arrays, corresponding to time and value:
+
+```javascript
+app.camera.translate.y = 80;
+app.camera.lookAt.y = 80;
+
+// position
+const posy   = [0,            0,   30,  60,  70,  65,   35,  0   ];
+const post   = [0,            345, 375, 525, 675, 825,  945, 1035]
+// scale
+const scaley = [1, 1.05, 0.9, 0.8, 1.4, 0.9, 1.02, 0.97, 1, 1.6,  0.5, 1.05, 0.95, 1.02];
+const scalex = [1, 0.95, 1.1, 1.2, 0.7, 1.1, 0.9,  1.02, 1, 0.8,  1.5, 0.95, 1.05, 0.98];
+const scalet = [0, 45,   300, 345, 375, 525, 675, 825, 945, 1035, 1080, 1230, 1380, 1530];
+
+const c1 = new Curve(post,   posy);
+const c2 = new Curve(scalet, scalex);
+const c3 = new Curve(scalet, scaley);
+
+const anim = new Animation();
+anim.link(quadObject.translate, 'y', c1);
+anim.link(quadObject.scale,     'x', c2);
+anim.link(quadObject.scale,     'y', c3);
+
+setInterval(_ => {
+    anim.schedule(0);
+}, 1500);
+```
+
+### Result
+
+
+## Adding Rotation
+
+We'll make the quad rotate 90 degrees in mid air (like doing a summersault). When the quad is on the ground its pivot is on the lower edge to push from the ground. In mid air, however, rotation and scaling occurs about its centre of mass. The object's pivot therefore needs to change twice (once in the air and once back on ground).
 
 ```javascript
 quadObject.pivot = new XYZ(0, -50, 0);
@@ -91,27 +124,35 @@ quadObject.pivot = new XYZ(0, -50, 0);
 app.camera.translate.y = 80;
 app.camera.lookAt.y = 80;
 
-const k0 = new Keyframe(0   , 0); const x0 = new Keyframe(0   , 1);    const y0 = new Keyframe(0   , 1);   
-const k1 = new Keyframe(30  , 0); const x1 = new Keyframe(30  , 0.95); const y1 = new Keyframe(30  , 1.05);   
-const k2 = new Keyframe(200 , 0); const x2 = new Keyframe(200 , 1.1);  const y2 = new Keyframe(200 , 0.9); 
-const k3 = new Keyframe(230 , 0); const x3 = new Keyframe(230 , 1.2);  const y3 = new Keyframe(230 , 0.8); 
-const k4 = new Keyframe(250, 30); const x4 = new Keyframe(250 , 0.8);  const y4 = new Keyframe(250 , 1.3); 
-const k5 = new Keyframe(350, 60); const x5 = new Keyframe(350 , 0.9);  const y5 = new Keyframe(350 , 1.1); 
-const k6 = new Keyframe(450, 70); const x6 = new Keyframe(450 , 1.05); const y6 = new Keyframe(450 , 0.9); 
-const k7 = new Keyframe(550, 65); const x7 = new Keyframe(550 , 0.95); const y7 = new Keyframe(550 , 1.1); 
-const k8 = new Keyframe(580, 25); const x8 = new Keyframe(580 , 0.8);  const y8 = new Keyframe(580 , 1.5); 
-const k9 = new Keyframe(610, 0);  const x9 = new Keyframe(610 , 0.75); const y9 = new Keyframe(610 , 1.7); 
-const k10= new Keyframe(640, 0);  const x10= new Keyframe(640 , 1.5);  const y10= new Keyframe(640 , 0.5); 
-const k11= new Keyframe(740, 0);  const x11= new Keyframe(740 , 0.95); const y11= new Keyframe(740 , 1.05); 
-const k12= new Keyframe(840, 0);  const x12= new Keyframe(840 , 1.05); const y12= new Keyframe(840 , 0.95); 
-const k13= new Keyframe(940, 0);  const x13= new Keyframe(940 , 0.98); const y13= new Keyframe(940 , 1.02); 
+// position
+const posy   = [0,            0,   30,  60,  70,  65,   35,  0   ];
+const post   = [0,            345, 375, 525, 675, 825,  945, 1035]
+// scale
+const scaley = [1, 1.05, 0.9, 0.8, 1.5, 0.7, 1.1, 0.95, 1.1, 1.7,  0.5, 1.05, 0.95, 1.02];
+const scalex = [1, 0.95, 1.1, 1.2, 0.7, 1.0, 0.9, 1.0,  0.9, 0.8,  1.5, 0.95, 1.05, 0.98];
+const scalet = [0, 45, 300, 345, 375, 525, 675, 825, 945, 1035, 1080, 1230, 1380, 1530];
+// rotation
+const rotz   = [0,                 0,                   -Math.PI/2, 0              ];
+const rott   = [0,                 375,                 945,        946];
+// pivot
+const piv    = [                   new XYZ(0,50,0),                 new XYZ(0,0,0) ];
+const pivt   = [                   375,                             947            ];
 
-const t1 = new Transition(quadObject.translate, 'y', k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13);
-const t2 = new Transition(quadObject.scale, 'x', x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13);
-const t3 = new Transition(quadObject.scale, 'y', y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13);
+const t1 = new Curve(post,   posy);
+const t2 = new Curve(scalet, scalex);
+const t3 = new Curve(scalet, scaley);
+const t4 = new Curve(rott,   rotz);
+const t5 = new StepCurve(pivt, piv);
+
+const anim = new Animation();
+anim.link(quadObject.translate, 'y',     t1);
+anim.link(quadObject.scale,     'x',     t2);
+anim.link(quadObject.scale,     'y',     t3);
+anim.link(quadObject.rotate,    'z',     t4);
+anim.link(quadObject,           'pivot', t5);
 
 setInterval(_ => {
-    Animation.schedule(0, t1, t2, t3);
+    anim.schedule(0);
 }, 1500);
 ```
 
