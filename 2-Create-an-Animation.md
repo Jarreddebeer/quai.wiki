@@ -160,3 +160,25 @@ setInterval(_ => {
 ### Result
 
 ![Animate Quad 05](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/2-animate-quad-05.gif?raw=true "Animate Quad 05")
+
+## Final touch
+
+Add a splash of color change
+
+```javascript
+// color
+const m_rgba = quadObject.mesh.color;
+const m_red  = new RGBA(1.0, 0.8, 0.8);
+const col    = [m_red, m_rgba, m_red, m_rgba ];
+const colt   = [250,   375,    1035,  1235   ];
+
+// ...
+const t6 = new StepCurve(colt, col);
+
+// ...
+anim.link(quadObject, 'color', t6);
+```
+
+### Result
+
+![Animate Quad 06](https://github.com/jarreddebeer/quai/blob/wiki/docs/img/2-animate-quad-06.gif?raw=true "Animate Quad 06")
